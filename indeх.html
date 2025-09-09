@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>☢️ RADIOACTIVE ACID TOUR — Челябинск 2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --acid-green: #39ff14;
+      --acid-glow: 0 0 15px #39ff14, 0 0 30px rgba(57, 255, 20, 0.6);
+      --bg: #000;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Exo 2', sans-serif;
+      background: var(--bg);
+      color: white;
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Мерцающий фон */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 50%, rgba(57, 255, 20, 0.05), transparent 40%),
+                  radial-gradient(circle at 70% 80%, rgba(57, 255, 20, 0.03), transparent 50%);
+      animation: flicker 8s infinite alternate;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 0.3; }
+      25% { opacity: 0.1; }
+      50% { opacity: 0.5; }
+      75% { opacity: 0.2; }
+    }
+
+    /* Анимированные неоновые линии */
+    .scan-line {
+      position: fixed;
+      background: linear-gradient(transparent, var(--acid-green), transparent);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .scan-top {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      animation: scanHorizontal 6s infinite linear;
+    }
+
+    .scan-left {
+      top: 0;
+      left: 0;
+      width: 2px;
+      height: 100%;
+      animation: scanVertical 7s infinite linear;
+    }
+
+    @keyframes scanHorizontal {
+      0% { transform: translateY(-100vh); }
+      100% { transform: translateY(100vh); }
+    }
+
+    @keyframes scanVertical {
+      0% { transform: translateX(-100vw); }
+      100% { transform: translateX(100vw); }
+    }
+
+    .poster {
+      max-width: 950px;
+      margin: 40px auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 30px;
+      background: rgba(0, 0, 0, 0.8);
+      border-radius: 20px;
+      box-shadow: var(--acid-glow);
+      border: 2px solid var(--acid-green);
+      position: relative;
+      animation: pulseGlow 2s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 10px var(--acid-green), 0 0 20px rgba(57, 255, 20, 0.3); }
+      100% { box-shadow: 0 0 25px var(--acid-green), 0 0 50px rgba(57, 255, 20, 0.8); }
+    }
+
+    .header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--acid-green);
+      text-shadow: var(--acid-glow);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: pulseText 2.5s infinite alternate;
+    }
+
+    @keyframes pulseText {
+      0% { text-shadow: 0 0 10px var(--acid-green); }
+      100% { text-shadow: 0 0 25px var(--acid-green), 0 0 40px rgba(57, 255, 20, 0.9); }
+    }
+
+    .header p {
+      margin-top: 10px;
+      font-size: 1.2rem;
+      color: #aaa;
+      text-shadow: 0 0 10px var(--acid-green);
+    }
+
+    /* Слайдер */
+    .slider-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(57, 255, 20, 0.7);
+      border: 3px solid var(--acid-green);
+      background: rgba(0, 0, 0, 0.9);
+      animation: pulseBorder 3s infinite alternate;
+    }
+
+    @keyframes pulseBorder {
+      0% { box-shadow: 0 0 15px rgba(57, 255, 20, 0.5); }
+      100% { box-shadow: 0 0 35px rgba(57, 255, 20, 1); }
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+    }
+
+    .slide {
+      min-width: 100%;
+      padding: 40px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .slide h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.2rem;
+      margin: 0 0 25px;
+      color: var(--acid-green);
+      text-shadow: var(--acid-glow);
+      text-transform: uppercase;
+      animation: pulseText 3s infinite alternate-reverse;
+    }
+
+    .slide p {
+      font-size: 1.1rem;
+      margin: 8px 0;
+      color: #e0ffe0;
+      text-shadow: 0 0 5px rgba(57, 255, 20, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .slide p strong {
+      color: white;
+      min-width: 24px;
+    }
+
+    .slide em {
+      display: block;
+      margin: 25px 0 20px;
+      font-style: italic;
+      color: #aaa;
+      font-size: 0.95rem;
+    }
+
+    /* Логотипы площадок — мигают */
+    .venue-icon {
+      width: 28px;
+      height: 28px;
+      filter: drop-shadow(0 0 5px var(--acid-green));
+      vertical-align: middle;
+      animation: radioactiveBlink 3s infinite;
+    }
+
+    @keyframes radioactiveBlink {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px var(--acid-green)); }
+      50% { opacity: 0.6; filter: drop-shadow(0 0 15px var(--acid-green)); }
+    }
+
+    /* Таймер до концерта */
+    .countdown {
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(0, 20, 0, 0.6);
+      border: 2px dashed var(--acid-green);
+      border-radius: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3rem;
+      color: var(--acid-green);
+      text-shadow: 0 0 8px var(--acid-green);
+      animation: pulseText 2s infinite;
+    }
+
+    .countdown span {
+      margin: 0 5px;
+      font-size: 1.5rem;
+    }
+
+    /* QR-код — мигает */
+    .qr-code {
+      margin-top: 20px;
+      padding: 15px;
+      background: black;
+      border: 2px solid var(--acid-green);
+      border-radius: 12px;
+      display: inline-block;
+      box-shadow: 0 0 10px var(--acid-green);
+      transition: transform 0.3s;
+      animation: radioactiveBlink 4s infinite alternate;
+    }
+
+    .qr-code:hover {
+      transform: scale(1.05);
+    }
+
+    .qr-code img {
+      width: 120px;
+      height: 120px;
+      display: block;
+    }
+
+    .qr-label {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--acid-green);
+      text-shadow: 0 0 5px var(--acid-green);
+    }
+
+    /* Кнопка напоминания в Telegram */
+    .telegram-reminder {
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: #333;
+      color: var(--acid-green);
+      border: 2px solid var(--acid-green);
+      border-radius: 30px;
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      animation: radioactiveBlink 2s infinite;
+    }
+
+    .telegram-reminder:hover {
+      background: var(--acid-green);
+      color: black;
+      box-shadow: var(--acid-glow);
+    }
+
+    /* Кнопки навигации — мигают */
+    .slider-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .slider-btn {
+      background: transparent;
+      border: 3px solid var(--acid-green);
+      color: var(--acid-green);
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.3s;
+      font-family: 'Orbitron', sans-serif;
+      box-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+      animation: radioactiveBlink 2s infinite;
+    }
+
+    .slider-btn:hover {
+      background: var(--acid-green);
+      color: black;
+      box-shadow: var(--acid-glow);
+    }
+
+    /* Индикаторы */
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #333;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid var(--acid-green);
+      animation: radioactiveBlink 5s infinite;
+    }
+
+    .dot.active {
+      background: var(--acid-green);
+      box-shadow: 0 0 10px var(--acid-green);
+      transform: scale(1.2);
+    }
+
+    /* Блок билетов */
+    .buy-tickets {
+      text-align: center;
+      margin: 50px 0 30px;
+    }
+
+    .buy-tickets h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--acid-green);
+      margin-bottom: 20px;
+      text-shadow: var(--acid-glow);
+      text-transform: uppercase;
+      animation: pulseText 2s infinite alternate;
+    }
+
+    .buy-tickets a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 24px;
+      background: transparent;
+      color: var(--acid-green);
+      text-decoration: none;
+      border: 2px solid var(--acid-green);
+      border-radius: 30px;
+      font-weight: 600;
+      font-family: 'Exo 2', sans-serif;
+      transition: all 0.3s;
+      text-shadow: 0 0 5px var(--acid-green);
+    }
+
+    .buy-tickets a:hover {
+      background: var(--acid-green);
+      color: black;
+      box-shadow: var(--acid-glow);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .footer a {
+      color: var(--acid-green);
+      text-decoration: none;
+      text-shadow: 0 0 5px var(--acid-green);
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 { font-size: 2.2rem; }
+      .slide h3 { font-size: 1.7rem; }
+      .qr-code img { width: 100px; height: 100px; }
+      .slider-btn { width: 45px; height: 45px; font-size: 1.3rem; }
+      .venue-icon { width: 24px; height: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Звук щелчка -->
+  <audio id="clickSound" src="https://www.soundjay.com/buttons/button-09.wav" preload="auto"></audio>
+  <!-- Звук таймера (тикание) -->
+  <audio id="tickSound" src="https://www.soundjay.com/clock/clock-ticking-01.wav" preload="auto" loop></audio>
+
+  <!-- Анимированные линии -->
+  <div class="scan-line scan-top"></div>
+  <div class="scan-line scan-left"></div>
+
+  <div class="poster">
+    <div class="header">
+      <h1>☢️ RADIOACTIVE ACID TOUR 2025 ☢️</h1>
+      <p>Челябинск в зоне музыкального заражения</p>
+    </div>
+
+    <div class="slider-container">
+      <div class="slider" id="slider">
+        <!-- Слайд 1 -->
+        <div class="slide" data-date="2025-04-15T19:00:00">
+          <h3>🎸 БИ-2</h3>
+          <p><strong>📅</strong> 15 апреля</p>
+          <p><strong>📍</strong> <img class="venue-icon" src="image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%2339ff14'%3E%3Cpath d='M12 2L2 7v10c0 5.55 4.45 10 10 10s10-4.45 10-10V7l-10-5zm0 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z'/%3E%3C/svg%3E" alt="ДК Металлург"> ДК «Металлург»</p>
+          <p><strong>⏰</strong> 19:00</p>
+          <p><strong>🎟</strong> От 2 500 ₽</p>
+          <em>«Горизонт событий» — новая программа легенд</em>
+
+          <div class="countdown" id="timer1">
+            До концерта: <span id="days1">--</span>д <span id="hours1">--</span>ч <span id="mins1">--</span>м
+          </div>
+
+          <div class="qr-code">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://chelyabinsk.kassir.ru/event/bi-2-chel-2025-04-15" alt="QR: Билеты на БИ-2">
+          </div>
+          <div class="qr-label">Сканируй → билеты</div>
+
+          <a href="https://t.me/your_bot_username?start=bi2_2025_04_15" class="telegram-reminder" target="_blank">
+            🔔 Напомнить в Telegram
+          </a>
+        </div>
+
+        <!-- Слайд 2 -->
+        <div class="slide" data-date="2025-04-20T18:30:00">
+          <h3>🎤 Максим Фадеев</h3>
+          <p><strong>📅</strong> 20 апреля</p>
+          <p><strong>📍</strong> <img class="venue-icon" src="image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%2339ff14'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E" alt="КЗ ЮжУрал"> КЗ «ЮжУрал»</p>
+          <p><strong>⏰</strong> 18:30</p>
+          <p><strong>🎟</strong> От 3 000 ₽</p>
+          <em>Хиты, истории и неожиданные дуэты</em>
+
+          <div class="countdown" id="timer2">
+            До концерта: <span id="days2">--</span>д <span id="hours2">--</span>ч <span id="mins2">--</span>м
+          </div>
+
+          <div class="qr-code">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://chelyabinsk.ponominalu.ru/event/fadeev-chel-2025-04-20" alt="QR: Билеты на Фадеева">
+          </div>
+          <div class="qr-label">Сканируй → билеты</div>
+
+          <a href="https://t.me/your_bot_username?start=fadeev_2025_04_20" class="telegram-reminder" target="_blank">
+            🔔 Напомнить в Telegram
+          </a>
+        </div>
+
+        <!-- Слайд 3 -->
+        <div class="slide" data-date="2025-04-27T20:00:00">
+          <h3>🔥 Элджей</h3>
+          <p><strong>📅</strong> 27 апреля</p>
+          <p><strong>📍</strong> <img class="venue-icon" src="image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%2339ff14'%3E%3Cpath d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14h-2v-2h2v2zm0-4h-2V9h2v4z'/%3E%3C/svg%3E" alt="Ледовая Арена Трактор"> Ледовая Арена «Трактор»</p>
+          <p><strong>⏰</strong> 20:00</p>
+          <p><strong>🎟</strong> От 4 500 ₽</p>
+          <em>Главный хип-хоп ивент весны</em>
+
+          <div class="countdown" id="timer3">
+            До концерта: <span id="days3">--</span>д <span id="hours3">--</span>ч <span id="mins3">--</span>м
+          </div>
+
+          <div class="qr-code">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://afisha.yandex.ru/chelyabinsk/event/eljay-traktor-2025-04-27" alt="QR: Билеты на Элджея">
+          </div>
+          <div class="qr-label">Сканируй → билеты</div>
+
+          <a href="https://t.me/your_bot_username?start=eljay_2025_04_27" class="telegram-reminder" target="_blank">
+            🔔 Напомнить в Telegram
+          </a>
+        </div>
+
+        <!-- Слайд 4 -->
+        <div class="slide" data-date="2025-05-03T20:00:00">
+          <h3>🤘 Louna</h3>
+          <p><strong>📅</strong> 3 мая</p>
+          <p><strong>📍</strong> <img class="venue-icon" src="image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%2339ff14'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17h-2v-2h2v2zm0-4h-2V9h2v6zm4 4h-2v-6h2v6z'/%3E%3C/svg%3E" alt="Клуб Маяк"> Клуб «Маяк»</p>
+          <p><strong>⏰</strong> 20:00</p>
+          <p><strong>🎟</strong> От 1 800 ₽</p>
+          <em>Энергия, рок и Лусинэ на максимум</em>
+
+          <div class="countdown" id="timer4">
+            До концерта: <span id="days4">--</span>д <span id="hours4">--</span>ч <span id="mins4">--</span>м
+          </div>
+
+          <div class="qr-code">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://chelyabinsk.kassir.ru/event/louna-mayak-2025-05-03" alt="QR: Билеты на Louna">
+          </div>
+          <div class="qr-label">Сканируй → билеты</div>
+
+          <a href="https://t.me/your_bot_username?start=louna_2025_05_03" class="telegram-reminder" target="_blank">
+            🔔 Напомнить в Telegram
+          </a>
+        </div>
+
+        <!-- Слайд 5 -->
+        <div class="slide" data-date="2025-05-10T19:00:00">
+          <h3>🎹 НЮША</h3>
+          <p><strong>📅</strong> 10 мая</p>
+          <p><strong>📍</strong> <img class="venue-icon" src="image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%2339ff14'%3E%3Cpath d='M12 2L2 7v10c0 5.55 4.45 10 10 10s10-4.45 10-10V7l-10-5zm0 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z'/%3E%3C/svg%3E" alt="ДК Металлург"> ДК «Металлург»</p>
+          <p><strong>⏰</strong> 19:00</p>
+          <p><strong>🎟</strong> От 2 800 ₽</p>
+          <em>Танцы, огни и летние хиты</em>
+
+          <div class="countdown" id="timer5">
+            До концерта: <span id="days5">--</span>д <span id="hours5">--</span>ч <span id="mins5">--</span>м
+          </div>
+
+          <div class="qr-code">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://chelyabinsk.ponominalu.ru/event/nyusha-chel-2025-05-10" alt="QR: Билеты на НЮШУ">
+          </div>
+          <div class="qr-label">Сканируй → билеты</div>
+
+          <a href="https://t.me/your_bot_username?start=nyusha_2025_05_10" class="telegram-reminder" target="_blank">
+            🔔 Напомнить в Telegram
+          </a>
+        </div>
+
+        <!-- Слайд 6 -->
+        <div class="slide" data-date="2025-05-17T19:30:00">
+          <h3>💃 Zivert</h3>
+          <p><strong>📅</strong> 17 мая</p>
+          <p><strong>📍</strong> <img class="venue-icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%2339ff14'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E" alt="КЗ ЮжУрал"> КЗ «ЮжУрал»</p>
+          <p><strong>⏰</strong> 19:30</p>
+          <p><strong>🎟</strong> От 3 500 ₽</p>
+          <em>Тур «Life» — с новым альбомом и шоу</em>
+
+          <div class="countdown" id="timer6">
+            До концерта: <span id="days6">--</span>д <span id="hours6">--</span>ч <span id="mins6">--</span>м
+          </div>
+
+          <div class="qr-code">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://afisha.yandex.ru/chelyabinsk/event/zivert-yuzhural-2025-05-17" alt="QR: Билеты на Zivert">
+          </div>
+          <div class="qr-label">Сканируй → билеты</div>
+
+          <a href="https://t.me/your_bot_username?start=zivert_2025_05_17" class="telegram-reminder" target="_blank">
+            🔔 Напомнить в Telegram
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Кнопки переключения -->
+    <div class="slider-nav">
+      <button class="slider-btn" id="prev">‹</button>
+      <button class="slider-btn" id="next">›</button>
+    </div>
+
+    <!-- Точки-индикаторы -->
+    <div class="slider-dots" id="dots"></div>
+
+    <div class="buy-tickets">
+      <h3>🎟 КУПИТЬ БИЛЕТЫ ОНЛАЙН</h3>
+      <a href="https://chelyabinsk.kassir.ru" target="_blank">Kassir.ru</a>
+      <a href="https://chelyabinsk.ponominalu.ru" target="_blank">Ponominalu.ru</a>
+      <a href="https://afisha.yandex.ru/chelyabinsk" target="_blank">Yandex Афиша</a>
+    </div>
+
+    <div class="footer">
+      <p>📅 Скоро: Oxxxymiron, Cream Soda, Лобода — следите за обновлениями!</p>
+      <p>📲 Подписывайтесь: <a href="https://t.me/chelyabinsk_concerts">@chelyabinsk_concerts</a> | #radioactive74 #acidtour</p>
+    </div>
+  </div>
+
+  <script>
+    // Таймеры до каждого концерта
+    function startCountdown(elementId, targetDate, tickAudio) {
+      const daysEl = document.getElementById(`days${elementId}`);
+      const hoursEl = document.getElementById(`hours${elementId}`);
+      const minsEl = document.getElementById(`mins${elementId}`);
+
+      const update = () => {
+        const now = new Date();
+        const distance = new Date(targetDate) - now;
+
+        if (distance < 0) {
+          daysEl.parentElement.innerHTML = "⚡ КОНЦЕРТ ИДЕТ!";
+          tickAudio.pause();
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+        daysEl.textContent = days.toString().padStart(2, '0');
+        hoursEl.textContent = hours.toString().padStart(2, '0');
+        minsEl.textContent = mins.toString().padStart(2, '0');
+
+        if (distance < 24 * 60 * 60 * 1000) {
+          tickAudio.play().catch(e => console.log("Tick play failed"));
+        }
+      };
+
+      update();
+      setInterval(update, 60000); // обновляем каждую минуту
+    }
+
+    // Инициализация таймеров
+    const tickSound = document.getElementById('tickSound');
+    document.querySelectorAll('.slide').forEach((slide, index) => {
+      const date = slide.getAttribute('data-date');
+      if (date) startCountdown(index + 1, date, tickSound);
+    });
+
+    // Слайдер
+    const slider = document.getElementById('slider');
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const dotsContainer = document.getElementById('dots');
+    const clickSound = document.getElementById('clickSound');
+
+    let currentIndex = 0;
+    const slideCount = slides.length;
+
+    // Создаем точки
+    slides.forEach((_, index) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (index === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function playClick() {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(e => console.log("Audio play failed:", e));
+    }
+
+    function updateSlider() {
+      slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+      
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[currentIndex].classList.add('active');
+    }
+
+    function goToSlide(index) {
+      playClick();
+      currentIndex = index;
+      updateSlider();
+    }
+
+    function nextSlide() {
+      playClick();
+      currentIndex = (currentIndex + 1) % slideCount;
+      updateSlider();
+    }
+
+    function prevSlide() {
+      playClick();
+      currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+      updateSlider();
+    }
+
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+
+    // Telegram-бот: замени 'your_bot_username' на реальное имя твоего бота!
+    // Пример: https://t.me/my_chel_concerts_bot?start=bi2_2025_04_15
+  </script>
+
+</body>
+</html>
