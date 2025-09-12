@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 BURN BOOK</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Анимация: поцелуи сверху -->
+    <div class="kiss-container"></div>
+
+    <!-- Анимация: розовое пламя снизу -->
+    <div class="flame-container">
+        <div class="flame"></div>
+        <div class="flame"></div>
+        <div class="flame"></div>
+        <div class="flame"></div>
+        <div class="flame"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <h1>🌸 BURN BOOK</h1>
+
+        <div class="input-group">
+            <input type="text" id="noteInput" placeholder="Напиши свою мечту..." autocomplete="off">
+            <button id="addBtn">➕ Добавить</button>
+        </div>
+
+        <div class="controls">
+            <button id="exportBtn">💾 Экспорт в notes.json</button>
+            <button id="importBtn">📂 Импорт из файла</button>
+            <input type="file" id="fileInput" accept=".json" style="display: none;">
+        </div>
+
+        <ul id="notesList"></ul>
+
+        <p class="info">
+            💖 Все ваши заметки хранятся только в браузере.<br>
+            Нажмите «Экспорт», чтобы сохранить их как файл <code>notes.json</code>.<br>
+            Перенесите его на другой компьютер — и восстановите всё снова!
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
